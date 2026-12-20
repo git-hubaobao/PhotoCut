@@ -75,7 +75,7 @@ export async function exportRigBundleZip(model: AvatarModel): Promise<void> {
   zip.file('rig.model.json', JSON.stringify(manifest, null, 2));
 
   const outBlob = await zip.generateAsync({ type: 'blob' });
-  triggerDownload(outBlob, `${safeFileName(model.name)}_nanolive2d.zip`);
+  triggerDownload(outBlob, `${safeFileName(model.name)}_PhotoCut.zip`);
 }
 
 /**

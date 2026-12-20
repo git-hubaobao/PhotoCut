@@ -904,7 +904,7 @@ async function run() {
   await click('导出运行包 (.zip)')
   await page.getByText('已导出实时运行包 (.zip)', { exact: true }).first().waitFor()
   await page.waitForTimeout(500)
-  const rig = file((await readdir(out)).find((f) => f.endsWith('_nanolive2d.zip')))
+  const rig = file((await readdir(out)).find((f) => f.endsWith('_PhotoCut.zip')))
   const bundle = await JSZip.loadAsync(await readFile(rig), { checkCRC32: true })
   assert.equal(JSON.parse(await bundle.file('rig.model.json').async('text')).parts.length, 37)
   await page.locator('input[accept=".zip,.psd"]').setInputFiles(rig)

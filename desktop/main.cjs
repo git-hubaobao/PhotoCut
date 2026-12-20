@@ -30,7 +30,7 @@ if (process.platform === 'linux') {
 
 const isMac = process.platform === 'darwin';
 const isWin = process.platform === 'win32';
-const appIcon = path.join(__dirname, 'brand', isWin ? 'live-2d-nano.ico' : 'app-icon.png');
+const appIcon = path.join(__dirname, 'brand', isWin ? 'PhotoCut.ico' : 'app-icon.png');
 const HOTKEY_LABEL = isMac ? '⌘⇧L' : 'Ctrl+Shift+L';
 
 const LOCAL_ORIGIN = 'http://127.0.0.1:37922';
@@ -53,13 +53,14 @@ let studioOrigin = LOCAL_ORIGIN;
 let standalone = true;
 let exiting = false;
 
-// Capture the packaged app's historical profile before changing the user-facing name.
-// Older portable packages derive this name from package.json `name`, not builder productName.
+// Keep the same profile across the package rename, including when launched with electron .
+// A direct launch of desktop/main.cjs can have Electron's own development profile.
 const profile = process.env.NANOLIVE2D_USER_DATA;
 const hasProfileOverride = Boolean(profile && path.isAbsolute(profile));
-const legacyProfile = app.isPackaged
+const defaultProfile = app.getPath('userData');
+const legacyProfile = app.isPackaged || path.basename(defaultProfile) === require('../package.json').name
   ? path.join(app.getPath('appData'), 'nano-live2d-studio')
-  : app.getPath('userData');
+  : defaultProfile;
 app.setName(PRODUCT_NAME);
 app.setPath('userData', hasProfileOverride ? profile : legacyProfile);
 if (isWin && app.isPackaged) app.setAppUserModelId('com.nanolive2d.desktop');

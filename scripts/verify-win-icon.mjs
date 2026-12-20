@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const approved = new URL('../desktop/brand/live-2d-nano.ico', import.meta.url);
+const approved = new URL('../desktop/brand/PhotoCut.ico', import.meta.url);
 const hex = (buffer) => createHash('sha256').update(buffer).digest('hex');
 const dimension = (n) => n || 256;
 
