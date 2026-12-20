@@ -7,6 +7,8 @@
 
 PhotoCut 可以将分层立绘做成跟随表情和声音的虚拟角色，用于直播、录屏或桌面互动。选好一个表情，还能把它定格成全息卡片，让收到作品的人在浏览器里转动、翻面、逐层查看。
 
+PhotoCut 基于 Return7-T 的开源项目 [NanoLive2D Studio](https://github.com/Return7-T/nano-live2d-studio) 二次开发。感谢原作者和贡献者在 [MIT 许可](LICENSE) 下分享角色拆件、骨骼绑定和实时面捕等功能的源码。
+
 <p align="center">
   <a href="docs/images/workbench.png"><img src="docs/images/workbench.png" width="49%" alt="Live2D 角色工作台，左侧为面捕控制，右侧为实时参数"></a>
   <a href="docs/images/studio-holo.png"><img src="docs/images/studio-holo.png" width="49%" alt="全息卡片工作台，中央展开卡面图层，右侧调节材质"></a>

@@ -7,6 +7,8 @@
 
 PhotoCut turns layered artwork into an avatar that mirrors your expressions and speaks along with you. Use the avatar in a stream, a screen recording or a desktop overlay. Capture a pose as a holographic card that anyone can tilt, flip and explore in a browser.
 
+PhotoCut builds on [NanoLive2D Studio by Return7-T](https://github.com/Return7-T/nano-live2d-studio). Thanks to the original author and contributors for sharing their code for layer separation, rigging and real-time face tracking under the [MIT license](LICENSE).
+
 <p align="center">
   <a href="docs/images/workbench-en.png"><img src="docs/images/workbench-en.png" width="49%" alt="Live2D workspace with tracking controls and real-time parameters"></a>
   <a href="docs/images/studio-holo-en.png"><img src="docs/images/studio-holo-en.png" width="49%" alt="Holographic card editor with the layers expanded and the Effects panel open"></a>
